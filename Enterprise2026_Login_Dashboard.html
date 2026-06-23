@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RS Serviços + JHSF Enterprise 2026</title>
+<style>
+:root{
+--bg:#07111f;--card:#0f1d33;--accent:#2563eb;--text:#fff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:Segoe UI,Arial,sans-serif;
+background:url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1600') center/cover fixed;
+color:var(--text);
+}
+.overlay{background:rgba(3,10,20,.82);min-height:100vh}
+.login{
+display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;
+}
+.card{
+background:rgba(15,29,51,.95);
+padding:25px;border-radius:18px;max-width:420px;width:100%;
+backdrop-filter:blur(10px);
+}
+input,select,button{
+width:100%;padding:12px;margin:8px 0;border:none;border-radius:10px;
+}
+button{background:var(--accent);color:#fff;cursor:pointer}
+.hidden{display:none}
+.sidebar{
+position:fixed;left:0;top:0;bottom:0;width:250px;background:#08101d;padding:15px;
+}
+.sidebar h2{margin-bottom:20px}
+.sidebar button{background:#13223c;text-align:left}
+.main{margin-left:260px;padding:20px}
+.banner{
+height:220px;border-radius:18px;
+background:url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1600') center/cover;
+display:flex;align-items:end;padding:20px;margin-bottom:15px;
+}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.kpi{background:var(--card);padding:20px;border-radius:15px}
+.profile{background:var(--card);padding:15px;border-radius:15px;margin-bottom:15px}
+</style>
+</head>
+<body>
+<div class="overlay">
+
+<div id="loginPage" class="login">
+<div class="card">
+<h1>RS Serviços + JHSF</h1>
+<p>Enterprise 2026</p>
+<input id="nome" placeholder="Nome completo">
+<input placeholder="Matrícula">
+<select id="cargo">
+<option>Oficial</option>
+<option>Eletricista</option>
+<option>Encarregado</option>
+<option>Supervisor</option>
+<option>Administrador</option>
+</select>
+<input type="password" placeholder="Senha">
+<button onclick="entrar()">Entrar</button>
+</div>
+</div>
+
+<div id="dashboard" class="hidden">
+<div class="sidebar">
+<h2>RS + JHSF</h2>
+<button>🏠 Dashboard</button>
+<button>📋 Checklist</button>
+<button>🔧 OS</button>
+<button>⚡ Corretivas</button>
+<button>📅 Preventivas</button>
+<button>📸 Fotos</button>
+<button>⏰ Ponto</button>
+<button>💬 Chat</button>
+<button>📊 Relatórios</button>
+<button onclick="trocarFundo()">🖼 Papel de Parede</button>
+<input type="file" id="wallpaper" class="hidden" accept="image/*">
+</div>
+
+<div class="main">
+<div class="profile">
+<h3 id="user"></h3>
+<p>Bem-vindo ao sistema Enterprise 2026</p>
+</div>
+
+<div class="banner">
+<h1>RS Serviços + JHSF</h1>
+</div>
+
+<div class="grid">
+<div class="kpi"><h2>12</h2><p>OS Abertas</p></div>
+<div class="kpi"><h2>5</h2><p>Em Andamento</p></div>
+<div class="kpi"><h2>28</h2><p>Concluídas</p></div>
+<div class="kpi"><h2>3</h2><p>Pendências</p></div>
+</div>
+</div>
+</div>
+
+</div>
+
+<script>
+function entrar(){
+document.getElementById('loginPage').classList.add('hidden');
+document.getElementById('dashboard').classList.remove('hidden');
+document.getElementById('user').innerText=
+document.getElementById('nome').value+" - "+document.getElementById('cargo').value;
+}
+
+function trocarFundo(){
+document.getElementById('wallpaper').click();
+}
+
+document.getElementById('wallpaper').addEventListener('change',function(e){
+const file=e.target.files[0];
+if(!file)return;
+const reader=new FileReader();
+reader.onload=function(ev){
+document.body.style.backgroundImage='url('+ev.target.result+')';
+}
+reader.readAsDataURL(file);
+});
+</script>
+
+</body>
+</html>
